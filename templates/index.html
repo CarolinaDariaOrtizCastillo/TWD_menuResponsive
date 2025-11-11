@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- Permite todos los caracteres para poder escribir sin problemas -->
+    <meta charset="UTF-8">
+    <!-- Esto nos permite el diseño responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa de Transitabilidad</title>
+
+    <!-- Fuentes y estilos que se van a utilizar -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@400;600&family=Raleway:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Insertamos el estilo css (contiene keyframes) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+
+<body class="bg-gray-50 font-[Poppins]">
+
+    <!-- HEADER -->
+    <!-- fixed: mantiene el header fijo arriba | w-full: ocupa todo el ancko | top-0 left-0: se ubica en la esquina superior izquierda | z-50: está por encima del contenido -->
+    <!-- bg-blue-900: color de fondo azul oscuro | text-white: poner el texto en blanco | shadow-md: se da una sombra breve muy leve-->
+    <!-- transition-all duration-500 ease-in-out: se anima los cambios de estilo suavemente (se vuelve transparenta al hacer scroll)-->
+    <header id="navbar"
+        class="fixed w-full top-0 left-0 z-50 bg-blue-900 text-white shadow-md transition-all duration-500 ease-in-out">
+        <!-- Contenedor interno del header -->
+        <div class="flex items-center justify-between px-6 py-4">
+            
+            <!-- Logo: redirecciona a index.html | flex items-center: pone la imagen y el texto en una misma línea | space-x-2: deja un pequeño espacio entre ellos-->
+            <a href="{{ url_for('index') }}" class="flex items-center space-x-2">
+                <!-- Inserta como imagen el logo que tenemos en la carpeta de "image" | w-30 h-20: se usa para darle el tamaño que deseamos al logo -->
+                <img src="{{ url_for('static', filename='image/isotipo.png') }}" alt="Logo" class="w-30 h-20">
+                <span class="font-bold text-lg">Programa de Transitabilidad</span>
+            </a>
+
+            <!-- Botón de menú (móvil) -->
+            <!-- Este botón hamburguesa aparece cuando la pantalla es pequeña, osea por debajo de “md” -->
+            <button id="menu-toggle" class="text-white text-2xl md:hidden focus:outline-none">
+                <!-- Se inserta el ícono de menú (hamburguesa) de Font Awesome -->
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Menú -->
+            <nav id="nav-menu"
+                class="hidden md:flex flex-col md:flex-row items-center md:space-x-4 absolute md:static top-full left-0 w-full md:w-auto bg-blue-900 md:bg-transparent text-lg font-semibold transition-all duration-300 ease-in-out">
+
+                <!-- Se inserta la redirección con el botón inicio -->
+                <!-- Esta línea convierte el enlace (<a>) en un botón moderno con padding, bordes redondeados y una animación suave cuando pasas el mouse, cambiando de color y texto suavemente.-->
+                <a href="{{ url_for('index') }}"
+                    class="py-2 px-4 m-1 rounded-lg hover:bg-blue-700 hover:text-white transition-all duration-300">
+                    Inicio
+                </a>
+
+                <!-- Se inserta la redirección con el botón nosotros -->
+                <!-- Esta línea convierte el enlace (<a>) en un botón moderno con padding, bordes redondeados y una animación suave cuando pasas el mouse, cambiando de color y texto suavemente.-->
+                <a href="{{ url_for('index') }}"
+                    class="py-2 px-4 m-1 rounded-lg hover:bg-blue-700 hover:text-white transition-all duration-300">
+                    Nosotros
+                </a>
+
+                <!-- Se inserta la redirección con el botón registrate -->
+                <!-- Esta línea convierte el enlace (<a>) en un botón moderno con padding, bordes redondeados y una animación suave cuando pasas el mouse, cambiando de color y texto suavemente.-->
+                <a href="{{ url_for('index') }}" id="registrate-link"
+                    class="py-2 px-4 m-1 rounded-lg bg-yellow-400 text-blue-900 font-semibold hover:bg-yellow-500 hover:text-white transition-all duration-300">
+                    Regístrate
+                </a>
+            </nav>
+
+            <!-- Carrito de compras -->
+             <!-- hidden: se oculta en móviles | md:block: visible en pantallas medianas+ | relative: permite posicionar elementos encima -->
+            <a href="{{ url_for('index') }}" class="hidden md:block relative">
+                <img src="{{ url_for('static', filename='icon/compra.png') }}" alt="Carrito de compras"
+                    class="w-8 h-8 hover:scale-110 hover:animate-pulse transition-transform duration-300">
+            </a>
+        </div>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="mt-24 px-6">
+        <section class="h-[100vh] flex flex-col justify-center items-center text-center">
+            <h1 class="text-4xl font-bold text-blue-900 mb-4">Bienvenidos</h1>
+            <p class="text-gray-600 text-lg max-w-lg">
+                Este contenido lo estamos usando de ejemplo, para ver cómo actúa nuestro menú.
+            </p>
+        </section>
+
+        <section class="h-[100vh] bg-blue-100 flex items-center justify-center">
+            <h2 class="text-3xl font-bold text-blue-800">Sección siguiente</h2>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-blue-900 text-white py-6 text-center">
+        <p class="text-gray-400 text-sm">&copy; 2025 Programa de Transitabilidad. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Script del menú -->
+    <script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+</body>
+
+</html>

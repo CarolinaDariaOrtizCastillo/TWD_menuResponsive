@@ -1,0 +1,45 @@
+/* ✨ Transiciones suaves en desplazamiento */
+/* Esto hace que, al hacer clic en un enlace que lleva a otra parte de la página (anclas),
+   el movimiento sea fluido y no brusco. */
+html {
+    scroll-behavior: smooth;
+}
+
+/* 📱 Animación del menú al aparecer */
+/* Cuando el menú tiene la clase .show, se muestra y se le aplica una animación */
+#nav-menu.show {
+    display: flex !important; /* Se asegura que el menú se muestre como un contenedor flexible */
+    animation: fadeIn 0.3s ease-in-out; /* Aplica la animación “fadeIn” durante 0.3 segundos */
+}
+
+/* 🎬 Definición de la animación “fadeIn” */
+/* @keyframes define una secuencia de pasos para animar elementos en el tiempo.
+   En este caso, “fadeIn” controla cómo el menú aparece poco a poco (de opaco a visible)
+   y se desliza ligeramente hacia abajo al mostrarse. */
+@keyframes fadeIn {
+    from {
+        opacity: 0; /* Comienza invisible */
+        transform: translateY(-10px); /* Desplazado ligeramente hacia arriba */
+    }
+    to {
+        opacity: 1; /* Termina completamente visible */
+        transform: translateY(0); /* Vuelve a su posición original */
+    }
+}
+
+/* 💫 Animación leve de pulsación (efecto de “latido” o “zoom”) */
+@keyframes pulseSlow {
+  /* El 0% y el 100% son el inicio y el final del ciclo de animación */
+  0%, 100% {
+    transform: scale(1); /* Tamaño normal */
+  }
+  /* En la mitad del ciclo, el elemento crece un poco */
+  50% {
+    transform: scale(1.05); /* Aumenta levemente el tamaño */
+  }
+}
+
+/* Clase para aplicar la animación pulseSlow */
+.animate-pulse-slow {
+  animation: pulseSlow 2s infinite ease-in-out; /* Dura 2 segundos, se repite infinitamente */
+}
